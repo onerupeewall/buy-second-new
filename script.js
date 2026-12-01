@@ -1,6 +1,12 @@
 const SUPABASE_URL = "https://vsdunnvqtteqotjuinki.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xLAX65yZ4ozYB2MkUYDDFA_fwxFLX-p";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+    }
+});
 
 document.addEventListener("DOMContentLoaded", async function () {
 
@@ -16,38 +22,43 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!overlay || !title || !closeButton) return;
 
     function updateAuthUI(session) {
-        if (session) {
+        if (session && session.user) {
             if (loginSection) loginSection.style.display = "none";
             if (bookingFormContainer) bookingFormContainer.style.display = "block";
             if (userEmailDisplay) userEmailDisplay.textContent = "Logged in as: " + session.user.email;
         } else {
             if (loginSection) loginSection.style.display = "block";
             if (bookingFormContainer) bookingFormContainer.style.display = "none";
+            if (userEmailDisplay) userEmailDisplay.textContent = "";
         }
     }
 
     // Check session on page load (Handles redirect back from Google OAuth)
-    supabaseClient.auth.getSession().then(({ data: { session } }) => {
-        if (session) {
-            updateAuthUI(session);
-            if (window.location.hash && window.location.hash.includes('access_token')) {
-                openPopup("Buy Your Slot");
-            }
-        }
-    });
+    const { data: { session: initialSession } } = await supabaseClient.auth.getSession();
+    updateAuthUI(initialSession);
+
+    if (initialSession && window.location.hash && window.location.hash.includes("access_token")) {
+        window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+        openPopup("Buy Your Slot");
+    }
 
     // Listen for real-time auth state changes
     supabaseClient.auth.onAuthStateChange((event, session) => {
         updateAuthUI(session);
+        if (event === "SIGNED_IN" && session && window.location.hash && window.location.hash.includes("access_token")) {
+            window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+            openPopup("Buy Your Slot");
+        }
     });
 
     // Google Login Trigger
     if (googleLoginBtn) {
         googleLoginBtn.addEventListener("click", async function () {
+            const cleanRedirectUrl = window.location.origin + window.location.pathname;
             const { error } = await supabaseClient.auth.signInWithOAuth({
-                provider: 'google',
+                provider: "google",
                 options: {
-                    redirectTo: window.location.href
+                    redirectTo: cleanRedirectUrl
                 }
             });
             if (error) {
@@ -147,7 +158,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const targetUrl = inputs[2].value;
             const durationSec = parseInt(inputs[3].value) || 10;
             const brandName = inputs[4].value;
-            const unifiedToken = 'TOKEN-' + Math.floor(100000 + Math.random() * 900000);
+            const unifiedToken = "TOKEN-" + Math.floor(100000 + Math.random() * 900000);
             const userId = session.user.id;
             const userEmail = session.user.email;
 

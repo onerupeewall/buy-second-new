@@ -21,11 +21,15 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     if (!overlay || !title || !closeButton) return;
 
-    function updateAuthUI(session) {
-        if (session && session.user) {
+    function updateAuthUI(sessionOrUser) {
+        const user = sessionOrUser && sessionOrUser.user
+            ? sessionOrUser.user
+            : sessionOrUser;
+
+        if (user && user.email) {
             if (loginSection) loginSection.style.display = "none";
             if (bookingFormContainer) bookingFormContainer.style.display = "block";
-            if (userEmailDisplay) userEmailDisplay.textContent = "Logged in as: " + session.user.email;
+            if (userEmailDisplay) userEmailDisplay.textContent = "Logged in as: " + user.email;
         } else {
             if (loginSection) loginSection.style.display = "block";
             if (bookingFormContainer) bookingFormContainer.style.display = "none";
@@ -33,21 +37,49 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     }
 
-    // Check session on page load (Handles redirect back from Google OAuth)
-    const { data: { session: initialSession } } = await supabaseClient.auth.getSession();
-    updateAuthUI(initialSession);
+    async function getActiveUser() {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session && session.user) {
+            return session.user;
+        }
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        return user || null;
+    }
 
-    if (initialSession && window.location.hash && window.location.hash.includes("access_token")) {
-        window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+    function clearOAuthHash() {
+        if (window.location.hash && (
+            window.location.hash.includes("access_token") ||
+            window.location.hash.includes("refresh_token") ||
+            window.location.hash.includes("error=")
+        )) {
+            window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+            return true;
+        }
+        return false;
+    }
+
+    // Check session on page load (Handles redirect back from Google OAuth)
+    const hadOAuthHash = clearOAuthHash();
+    const initialUser = await getActiveUser();
+    updateAuthUI(initialUser);
+
+    if (initialUser && hadOAuthHash) {
         openPopup("Buy Your Slot");
     }
 
     // Listen for real-time auth state changes
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-        updateAuthUI(session);
-        if (event === "SIGNED_IN" && session && window.location.hash && window.location.hash.includes("access_token")) {
-            window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
-            openPopup("Buy Your Slot");
+    supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        const hashCleaned = clearOAuthHash();
+        if (session && session.user) {
+            updateAuthUI(session.user);
+            if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && hashCleaned) {
+                openPopup("Buy Your Slot");
+            }
+        } else if (event === "SIGNED_OUT") {
+            updateAuthUI(null);
+        } else {
+            const fallbackUser = await getActiveUser();
+            updateAuthUI(fallbackUser);
         }
     });
 
@@ -80,8 +112,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         title.textContent = name;
 
         if (name === "Buy Your Slot") {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            updateAuthUI(session);
+            const currentUser = await getActiveUser();
+            updateAuthUI(currentUser);
         } else {
             // Hide login and form for other popups (Terms, Privacy, etc.)
             if (loginSection) loginSection.style.display = "none";
@@ -147,8 +179,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return;
             }
 
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if (!session) {
+            const currentUser = await getActiveUser();
+            if (!currentUser) {
                 alert("Please login first!");
                 return;
             }
@@ -159,8 +191,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             const durationSec = parseInt(inputs[3].value) || 10;
             const brandName = inputs[4].value;
             const unifiedToken = "TOKEN-" + Math.floor(100000 + Math.random() * 900000);
-            const userId = session.user.id;
-            const userEmail = session.user.email;
+            const userId = currentUser.id;
+            const userEmail = currentUser.email;
 
             const { error } = await supabaseClient
                 .from("buysecond_records")

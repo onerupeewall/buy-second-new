@@ -10,6 +10,23 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, 
 
 document.addEventListener("DOMContentLoaded", async function () {
 
+    const viewportStage = document.getElementById("viewportStage");
+    const desktopCanvas = document.getElementById("desktopCanvas");
+
+    function fitDesktopLayoutOnMobile() {
+        if (!viewportStage || !desktopCanvas) return;
+        const designWidth = 1080;
+        const availableWidth = document.documentElement.clientWidth || window.innerWidth;
+        const scale = Math.min(1, availableWidth / designWidth);
+        desktopCanvas.style.transform = `scale(${scale})`;
+        const scaledHeight = Math.ceil(desktopCanvas.offsetHeight * scale);
+        viewportStage.style.height = `${scaledHeight}px`;
+    }
+
+    fitDesktopLayoutOnMobile();
+    window.addEventListener("resize", fitDesktopLayoutOnMobile);
+    window.addEventListener("load", fitDesktopLayoutOnMobile);
+
     const overlay = document.getElementById("popupOverlay");
     const title = document.getElementById("popupTitle");
     const closeButton = document.getElementById("popupClose");

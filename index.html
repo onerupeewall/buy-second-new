@@ -4,155 +4,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f4f6f8">
+    <meta name="theme-color" content="#eef1f4">
     <title>Buy Second</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="viewport-stage" id="viewportStage">
+        <div class="container" id="desktopCanvas">
 
-        <!-- HEADER -->
-        <header class="header">
-            <div class="brand-wrap">
-                <div class="brand-mark" aria-hidden="true">▶</div>
-                <div>
-                    <div class="logo">BUY <span>SECOND</span></div>
-                    <div class="tagline">YOUR TIME. YOUR AD. YOUR BILLBOARD.</div>
+            <!-- HEADER -->
+            <header class="header">
+                <div class="brand-wrap">
+                    <div class="brand-mark" aria-hidden="true">▶</div>
+                    <div>
+                        <div class="logo">BUY <span>SECOND</span></div>
+                        <div class="tagline">YOUR TIME. YOUR AD. YOUR BILLBOARD.</div>
+                    </div>
+                </div>
+
+                <nav class="nav" aria-label="Primary">
+                    <a href="#top" class="nav-pill active" data-nav="home">Home</a>
+                    <a href="#aboutSection" class="nav-pill" data-nav="about">About</a>
+                    <a href="#broadcastSection" class="nav-pill" data-nav="plans">Plans</a>
+                    <a href="#" class="nav-pill" id="openDashboardNav">Dashboard</a>
+                </nav>
+            </header>
+
+            <!-- LIVE BILLBOARD PILL -->
+            <div class="timing" id="top">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>RAI SAHAB BILLBOARD live 8am to 10pm</span>
+            </div>
+
+            <!-- HERO BANNER -->
+            <div class="hero">
+                <img src="buy-seconds-banner.png" alt="Buy Seconds Banner">
+            </div>
+
+            <!-- 2x2 BROADCAST INFO CARDS -->
+            <section class="info-grid" id="broadcastSection" aria-label="Broadcast Details">
+                <div class="info-card">
+                    <div class="info-icon">🕒</div>
+                    <div>
+                        <div class="info-label">Broadcast Starts</div>
+                        <div class="info-value">08:00 AM</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🏁</div>
+                    <div>
+                        <div class="info-label">Broadcast Ends</div>
+                        <div class="info-value">08:00 PM</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">▶</div>
+                    <div>
+                        <div class="info-label">Total Duration</div>
+                        <div class="info-value">12 Hours</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🖥</div>
+                    <div>
+                        <div class="info-label">One Billboard</div>
+                        <div class="info-value">16:9 Video</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BUY BUTTON -->
+            <a href="#" class="buy-button">
+                <span class="cart-icon" aria-hidden="true">🛒</span>
+                <span>Buy Your Slot →</span>
+            </a>
+
+            <!-- STATISTICS -->
+            <div class="stats">
+                <div class="stat-item">
+                    <strong>👥 VISITORS:</strong>
+                    <span class="visitors">0</span>
+                </div>
+                <div class="stat-divider" aria-hidden="true"></div>
+                <div class="stat-item">
+                    <strong>⭐ FOLLOWERS:</strong>
+                    <span class="followers">0</span>
                 </div>
             </div>
 
-            <nav class="nav" aria-label="Primary">
-                <a href="#top" class="nav-pill active" data-nav="home">Home</a>
-                <a href="#aboutSection" class="nav-pill" data-nav="about">About</a>
-                <a href="#broadcastSection" class="nav-pill" data-nav="plans">Plans</a>
-                <a href="#" class="nav-pill" id="openDashboardNav">Dashboard</a>
-            </nav>
-        </header>
+            <!-- AVAILABLE SEATS -->
+            <div class="seats-wrap">
+                <div class="seats-line"></div>
+                <div class="seats">
+                    <strong>Total Available Second Seat:</strong>
+                    <span>85790</span>
+                </div>
+            </div>
 
-        <!-- LIVE BILLBOARD PILL -->
-        <div class="timing" id="top">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>RAI SAHAB BILLBOARD live 8am to 10pm</span>
+            <!-- ABOUT BUY SECOND -->
+            <section class="about-card" id="aboutSection">
+                <div class="about-top">
+                    <div class="about-copy">
+                        <h2><span class="about-bar"></span>About Buy Second</h2>
+                        <p>
+                            Turn every second into opportunity. Buy a 30-second slot
+                            on our global billboard and showcase your brand to the world.
+                        </p>
+                    </div>
+                    <div class="about-globe" aria-hidden="true">🌐</div>
+                </div>
+
+                <div class="features-row">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌐</div>
+                        <span>Reach Worldwide</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <span>Instant Activation</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🛡</div>
+                        <span>Secure &amp; Trusted</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎧</div>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <p>© 2026 Buy Second. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#" class="privacy-link">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="terms-link">Terms &amp; Conditions</a>
+                    <span>|</span>
+                    <a href="#" class="active-link">My Active Campaign</a>
+                </div>
+                <p class="footer-warning">
+                    Strict Warning: Violation of content guidelines will result in immediate ad rejection and permanent forfeiture of funds with zero refund.
+                </p>
+            </footer>
+
         </div>
-
-        <!-- HERO BANNER -->
-        <div class="hero">
-            <img src="buy-seconds-banner.png" alt="Buy Seconds Banner">
-        </div>
-
-        <!-- 2x2 BROADCAST INFO CARDS -->
-        <section class="info-grid" id="broadcastSection" aria-label="Broadcast Details">
-            <div class="info-card">
-                <div class="info-icon">🕒</div>
-                <div>
-                    <div class="info-label">Broadcast Starts</div>
-                    <div class="info-value">08:00 AM</div>
-                </div>
-            </div>
-
-            <div class="info-card">
-                <div class="info-icon">🏁</div>
-                <div>
-                    <div class="info-label">Broadcast Ends</div>
-                    <div class="info-value">08:00 PM</div>
-                </div>
-            </div>
-
-            <div class="info-card">
-                <div class="info-icon">▶</div>
-                <div>
-                    <div class="info-label">Total Duration</div>
-                    <div class="info-value">12 Hours</div>
-                </div>
-            </div>
-
-            <div class="info-card">
-                <div class="info-icon">🖥</div>
-                <div>
-                    <div class="info-label">One Billboard</div>
-                    <div class="info-value">16:9 Video</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BUY BUTTON -->
-        <a href="#" class="buy-button">
-            <span class="cart-icon" aria-hidden="true">🛒</span>
-            <span>Buy Your Slot →</span>
-        </a>
-
-        <!-- STATISTICS -->
-        <div class="stats">
-            <div class="stat-item">
-                <strong>👥 VISITORS:</strong>
-                <span class="visitors">0</span>
-            </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
-                <strong>⭐ FOLLOWERS:</strong>
-                <span class="followers">0</span>
-            </div>
-        </div>
-
-        <!-- AVAILABLE SEATS -->
-        <div class="seats-wrap">
-            <div class="seats-line"></div>
-            <div class="seats">
-                <strong>Total Available Second Seat:</strong>
-                <span>85790</span>
-            </div>
-        </div>
-
-        <!-- ABOUT BUY SECOND -->
-        <section class="about-card" id="aboutSection">
-            <div class="about-top">
-                <div class="about-copy">
-                    <h2><span class="about-bar"></span>About Buy Second</h2>
-                    <p>
-                        Turn every second into opportunity. Buy a 30-second slot
-                        on our global billboard and showcase your brand to the world.
-                    </p>
-                </div>
-                <div class="about-globe" aria-hidden="true">🌐</div>
-            </div>
-
-            <div class="features-row">
-                <div class="feature-item">
-                    <div class="feature-icon">🌐</div>
-                    <span>Reach Worldwide</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">⚡</div>
-                    <span>Instant Activation</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🛡</div>
-                    <span>Secure &amp; Trusted</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🎧</div>
-                    <span>24/7 Support</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="site-footer">
-            <p>© 2026 Buy Second. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="#" class="privacy-link">Privacy Policy</a>
-                <span>|</span>
-                <a href="#" class="terms-link">Terms &amp; Conditions</a>
-                <span>|</span>
-                <a href="#" class="active-link">My Active Campaign</a>
-            </div>
-            <p class="footer-warning">
-                Strict Warning: Violation of content guidelines will result in immediate ad rejection and permanent forfeiture of funds with zero refund.
-            </p>
-        </footer>
-
     </div>
 
     <!-- POPUP -->

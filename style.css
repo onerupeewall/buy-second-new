@@ -19,14 +19,17 @@ body {
     width: 100%;
     overflow: hidden;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    overflow-anchor: none;
 }
 
 .container {
     width: 1080px;
     flex-shrink: 0;
     padding: 20px 24px 44px;
-    transform-origin: top center;
+    transform-origin: top left;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 /* HEADER */

@@ -18,14 +18,36 @@ document.addEventListener("DOMContentLoaded", async function () {
         const designWidth = 1080;
         const availableWidth = document.documentElement.clientWidth || window.innerWidth;
         const scale = Math.min(1, availableWidth / designWidth);
-        desktopCanvas.style.transform = `scale(${scale})`;
-        const scaledHeight = Math.ceil(desktopCanvas.offsetHeight * scale);
+        const scaledWidth = designWidth * scale;
+        const offsetX = Math.max(0, (availableWidth - scaledWidth) / 2);
+
+        desktopCanvas.style.transform = `translate3d(${offsetX}px, 0, 0) scale(${scale})`;
+        const scaledHeight = Math.ceil(desktopCanvas.scrollHeight * scale);
         viewportStage.style.height = `${scaledHeight}px`;
     }
 
     fitDesktopLayoutOnMobile();
-    window.addEventListener("resize", fitDesktopLayoutOnMobile);
-    window.addEventListener("load", fitDesktopLayoutOnMobile);
+    window.addEventListener("resize", fitDesktopLayoutOnMobile, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(fitDesktopLayoutOnMobile, 120));
+
+    const heroImg = document.querySelector(".hero img");
+    if (heroImg) {
+        if (heroImg.complete) fitDesktopLayoutOnMobile();
+        heroImg.addEventListener("load", fitDesktopLayoutOnMobile, { once: true });
+    }
+
+    if (typeof ResizeObserver === "function" && desktopCanvas) {
+        const ro = new ResizeObserver(() => requestAnimationFrame(fitDesktopLayoutOnMobile));
+        ro.observe(desktopCanvas);
+    }
+
+    document.querySelectorAll('.nav-pill[href^="#"]').forEach(link => {
+        link.addEventListener("click", () => {
+            document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+            link.classList.add("active");
+            requestAnimationFrame(fitDesktopLayoutOnMobile);
+        });
+    });
 
     const overlay = document.getElementById("popupOverlay");
     const title = document.getElementById("popupTitle");

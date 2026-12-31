@@ -181,7 +181,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         openPopup("Buy Your Slot");
     });
 
-    document.getElementById("heroPlayBtn")?.addEventListener("click", () => openPopup("Buy Your Slot"));
     document.getElementById("openDashboardNav")?.addEventListener("click", e => {
         e.preventDefault();
         openPopup("My Active Campaign");

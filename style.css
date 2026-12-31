@@ -143,22 +143,6 @@ body {
         height: auto;
     }
 
-.hero-play-btn {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.55);
-    background: rgba(15, 23, 42, 0.65);
-    color: #ffffff;
-    font-size: 20px;
-    cursor: pointer;
-    backdrop-filter: blur(4px);
-}
-
 /* 2x2 INFO CARDS */
 .info-grid {
     display: grid;
@@ -573,19 +557,103 @@ body {
     cursor: pointer;
 }
 
+/* VERTICAL PHONE: KEEP DESKTOP-LIKE COMPACT GRID */
 @media (max-width: 560px) {
-    .info-grid {
-        grid-template-columns: 1fr;
+    .container {
+        padding: 10px 10px 28px;
     }
 
-    .features-row {
+    .header {
+        padding: 10px 12px;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .tagline {
+        font-size: 7.5px;
+        letter-spacing: 0.3px;
+    }
+
+    .nav {
+        gap: 3px;
+        flex-wrap: nowrap;
+    }
+
+    .nav-pill {
+        font-size: 10px;
+        padding: 5px 7px;
+    }
+
+    .info-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+        gap: 8px;
+    }
+
+    .info-card {
+        padding: 10px;
+        gap: 8px;
+        border-radius: 14px;
+    }
+
+    .info-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .info-label {
+        font-size: 11px;
+    }
+
+    .info-value {
+        font-size: 14px;
+    }
+
+    .about-card {
+        padding: 14px 12px;
+    }
+
+    .about-top {
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .about-copy h2 {
+        font-size: 16px;
+    }
+
+    .about-copy p {
+        font-size: 12px;
     }
 
     .about-globe {
-        width: 60px;
-        height: 60px;
-        font-size: 28px;
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .features-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding-top: 12px;
+    }
+
+    .feature-item {
+        font-size: 9.5px;
+    }
+
+    .feature-icon {
+        font-size: 16px;
     }
 }
